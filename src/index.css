@@ -1,0 +1,301 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-display: "Cormorant Garamond Variable", "Cormorant Garamond", Georgia,
+    serif;
+
+  --color-ink: #08080a;
+  --color-ink-soft: #101013;
+  --color-charcoal: #151518;
+  --color-charcoal-2: #1d1d21;
+  --color-cream: #f5f0e6;
+  --color-cream-2: #fbf8f1;
+  --color-sand: #ece4d5;
+  --color-stone: #5f5b53;
+  --color-gold: #c9a227;
+  --color-gold-light: #e9cd85;
+  --color-gold-mid: #b08a1e;
+  --color-gold-deep: #8a6714;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: clip;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 400;
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.55;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Layout                                                                      */
+/* -------------------------------------------------------------------------- */
+
+.container-luxe {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Brand texture & type                                                        */
+/* -------------------------------------------------------------------------- */
+
+.gold-text {
+  background-image: linear-gradient(
+    100deg,
+    #a77f1c 0%,
+    #e9cd85 34%,
+    #c9a227 60%,
+    #f0d998 82%,
+    #b08a1e 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.grain {
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  mix-blend-mode: overlay;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(245, 240, 230, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 240, 230, 0.035) 1px, transparent 1px);
+  background-size: 84px 84px;
+  -webkit-mask-image: radial-gradient(
+    ellipse at 55% 40%,
+    black 20%,
+    transparent 78%
+  );
+  mask-image: radial-gradient(ellipse at 55% 40%, black 20%, transparent 78%);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Buttons                                                                     */
+/* -------------------------------------------------------------------------- */
+
+.btn {
+  border: 1px solid transparent;
+  will-change: transform;
+}
+
+.btn-gold {
+  background-image: linear-gradient(
+    110deg,
+    #a67f1c 0%,
+    #e7cc84 38%,
+    #c9a227 66%,
+    #b08a1e 100%
+  );
+  color: var(--color-ink);
+  box-shadow: 0 14px 34px -18px rgba(201, 162, 39, 0.75);
+}
+
+.btn-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    105deg,
+    transparent 28%,
+    rgba(255, 255, 255, 0.48) 48%,
+    transparent 64%
+  );
+  transform: translateX(-130%) skewX(-18deg);
+  transition: transform 0.8s var(--ease-luxe);
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 42px -18px rgba(201, 162, 39, 0.9);
+}
+
+.btn-gold:hover::after {
+  transform: translateX(130%) skewX(-18deg);
+}
+
+.btn-outline {
+  border-color: rgba(8, 8, 10, 0.22);
+  background-color: transparent;
+  color: var(--color-ink);
+}
+
+.btn-outline:hover {
+  border-color: var(--color-ink);
+  background-color: var(--color-ink);
+  color: var(--color-cream);
+  transform: translateY(-2px);
+}
+
+.btn-light {
+  border-color: rgba(245, 240, 230, 0.28);
+  background-color: rgba(8, 8, 10, 0.18);
+  color: var(--color-cream);
+  backdrop-filter: blur(4px);
+}
+
+.btn-light:hover {
+  border-color: var(--color-cream);
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  transform: translateY(-2px);
+}
+
+.btn-dark {
+  border-color: var(--color-ink);
+  background-color: var(--color-ink);
+  color: var(--color-cream);
+}
+
+.btn-dark:hover {
+  border-color: var(--color-charcoal);
+  background-color: var(--color-charcoal);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--color-ink);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Legal pages                                                                 */
+/* -------------------------------------------------------------------------- */
+
+.legal-prose > section {
+  scroll-margin-top: 7rem;
+}
+
+.legal-prose h2 {
+  margin-top: 2.75rem;
+  border-top: 1px solid rgba(8, 8, 10, 0.1);
+  padding-top: 1.35rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3vw, 2.1rem);
+  line-height: 1.1;
+  color: var(--color-ink);
+}
+
+.legal-prose > section:first-child h2 {
+  margin-top: 0;
+  border-top: 0;
+  padding-top: 0;
+}
+
+.legal-prose h3 {
+  margin-top: 1.8rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.legal-prose p,
+.legal-prose li {
+  margin-top: 0.9rem;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--color-stone);
+}
+
+.legal-prose ul {
+  margin-top: 0.8rem;
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+
+.legal-prose li {
+  margin-top: 0.35rem;
+}
+
+.legal-prose a {
+  color: var(--color-gold-deep);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.legal-prose strong {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.legal-prose .legal-note {
+  margin-top: 1.5rem;
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  background-color: rgba(201, 162, 39, 0.06);
+  padding: 1rem 1.1rem;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--color-stone);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Motion preferences                                                          */
+/* -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

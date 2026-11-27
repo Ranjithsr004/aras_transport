@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Platzhalter-Domain: vor der Veröffentlichung durch die echte Domain ersetzen.
+Sitemap: https://www.aras-transport-umzuege.example/sitemap.xml
